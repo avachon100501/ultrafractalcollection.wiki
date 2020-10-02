@@ -29,7 +29,7 @@ Householder's methods are similar but have higher order for even faster converge
 
 To represent fractals, we have to rely on the complex plane. Hence, x is not the only number we will need - x is only the real number, but what about the imaginary number? It shall be denoted as y. An imaginary number is a complex number that can be written as a real number multiplied by the imaginary unit i, which is equal to the square root of -1. The most commonly used complex number is `z = x + yi`. When applying that to Newton's method, it yields: `zn+1 = zn - p(zn)/p'(zn)`. When plotting points to the function, it forms an image, a boundary set in the complex plane. It forms what is called a Julia set. When there are no attractive cycles (of order greater than 1), it divides the complex plane into regions  `G_k`, each of which is associated with a root `zeta_k` of the polynomial, `k = 1,...,deg(p)`. In this way the Newton fractal is similar to the Mandelbrot set, and like other fractals it exhibits an intricate appearance arising from a simple description. It is relevant to numerical analysis because it shows that (outside the region of quadratic convergence) the Newton method can be very sensitive to its choice of start point.
 
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/Newton3.png?raw=true)
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newton3.png?raw=true)
 
 Newton fractal for three third-degree roots (p(z) = z^3 - 1).
 
@@ -39,13 +39,22 @@ A generalization of Newton's iteration is `zn+1 = zn - a * (p(zn)/p'(zn))` where
 
 More generally, Newton's fractal is a special case of a Julia set.
 
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/Newtonz8_15z4-16.png?raw=true)
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newtonz8_15z4-16.png?raw=true)
 
 Newton fractal for the function p(z) = z^8 + 15z^4 - 16
 
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/NewtonAtan.png?raw=true)
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/NewtonAtan.png?raw=true)
 
 Newton fractal for the arctangent function (p(z) = atan(z))
 
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton1.png?raw=true)
+
+This fractal is a variant of Newton's method, for the function p(z) = z^3 + (c - 1) * z - c, yielding some miniature Mandelbrot sets (minibrots).
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton2.png?raw=true)
+
+The same fractal, zoomed in, with the minibrot more clear in detail.
+
 Sources: Wikipedia
+
 Fractals rendered with Ultra Fractal 6.
