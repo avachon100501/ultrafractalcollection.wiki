@@ -39,25 +39,93 @@ Let's imagine a line `y(x) = a(x - xn) + b`, and have that line go through our f
 
 # Examples
 
-f(x) = x^2 - x - 1
-f'(x) = 2x - 1
-f''(x) = 2
+f(x) = x^2 - x - 1,
+f'(x) = 2x - 1,
+f''(x) = 2,
 epsilon = 10^(-7)
-1. xn = 0, f(xn) = -1, f'(xn) = -1, f''(xn) = 2
-2. xn = -0.5, f(xn) = -0.25, f'(xn) = -2, f''(xn) = 2
-3. xn = -0.617647, f(x) = -0.000865, f'(xn) = -2.235294, f''(xn) = 2
-4. xn = -0.618034, f(xn) = -2.6e-11
+
+n = 0, xn = 0, f(xn) = -1, f'(xn) = -1, f''(xn) = 2
+
+n = 1, xn = -0.5, f(xn) = -0.25, f'(xn) = -2, f''(xn) = 2
+
+n = 2, xn = -0.617647, f(xn) = -0.000865, f'(xn) = -2.235294, f''(xn) = 2
+
+n = 3, xn = -0.618034, f(xn) = -2.6e-11
 
 After two more iterations, we're able to come up with the solution of -0.618.
+
+f(x) = x^3 - x^2 - x - 1,
+f'(x) = 3x^2 - 2x - 1,
+f''(x) = 6x - 2,
+epsilon = 10^(-7)
+
+n = 0, xn = -2, f(xn) = -11, f'(xn) = 15, f''(xn) = -14
+
+n = 1, xn = -0.88514, f(xn) = -0.88514, f'(xn) = 3.120663, f''(xn) = -7.31081
+
+n = 2, xn = 0.382123, f(xn) = -1.47234, f'(xn) = -1.32619, f''(xn) = 0.292737
+
+n = 3, xn = -0.6069, f(xn) = -0.98496, f'(xn) = 1.318762, f''(xn) = -5.64138
+
+n = 10, xn = 1.8392866, f(xn) = -8.22e-7, f'(xn) = 5.470352, f''(xn) = 9.03572
+
+Compare it with Newton's method:
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Newton_vs_Halley.png?raw=true)
+
+Newton:
+n = 0, xn = -2, f(xn) = 1
+
+n = 1, xn = -1.266666667, f(xn) = -11
+
+n = 2, xn = -0.7356676004, f(xn) -3.370074074
+
+n = 3, xn = -0.161102914, f(xn) = -1.203687539
+
+n = 4, xn = -1.609655287, f(xn) = -0.8690325239
+
+n = 35, xn = 1.839286755, f(xn) = 0
+
+We notice that Newton's method doubles back on itself, and takes a very long time to converge. Newton's method finds the root after 35 iterations, while Halley did so with only 10 iterations. 
+
+One more example, the arctangent function (f(x) = atan(x)).
+
+f(x) = atan(x), f'(x) = 1/(x^2 + 1), f''(x) = -2x/(x^2 + 1)^2, epsilon = 10^(-7)
+
+n = 0, xn = 1.5, f(xn) = 0.98279, f'(xn) = 0.30769, f''(xn) = -0.28402
+
+n = 1, xn = 0.20904, f(xn) = 0.20607, f'(xn) = 0.95813, f''(xn) = -0.38381
+
+n = 2, xn = 0.00284, f(xn) = 0.00284, f'(xn) = 0.99999, f''(xn) = -0.00569
+
+n = 3, xn = 7.7e-9, f(xn) = 7.7e-9
+
+Let's compare it to Newton's method:
+![](https://github.com/osveliz/numerical-veliz/raw/master/photos/NewtonInterval/newton_diverge.svg)
+![](https://github.com/osveliz/numerical-veliz/raw/master/photos/HalleyPlot/arctan.svg)
+
+In this example, Newton's method diverges, while Halley's method converges. And in fact, Halley's method is usually much more convergent overall and converges with a faster order, and does so with a cubic convergence (convergence of order 3).
 
 # Fractals rendered using Halley's method
 
 Halley fractal for f(z) = z^3 - 1.
 ![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Halley3.png?raw=true)
 
-
-
 With Halley's method, we have far less extremum points, causing the function to diverge, and it also converges much more quickly than Newton's method.
+
+Halley fractal for f(z) = z^2 - z - 1
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Halleyz2-z-1.png?raw=true)
+
+This fractal uses the first example above. It unfortunately doesn't give any fractal patterns, but it does remind me of the Star Gate sequence from Stanley Kubrick's 2001: A Space Odyssey.
+
+Halley fractal for f(z) = z^3 - z^2 - z - 1
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Halleyz3-z2-z-1.png?raw=true)
+
+This one uses the function from the second example.
+
+Halley fractal for the arctangent function (f(z) = atan(z))
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/HalleyAtan.png?raw=true)
+
+It is now obvious that Halley's method converges in this function, instead of diverging, which is the case for Newton's method.
 
 # Notes
 
