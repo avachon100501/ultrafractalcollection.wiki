@@ -11,4 +11,23 @@ For omega = 2, we get the general cubic convergent algorithms, such as: `z' = z 
 
 For the simplest case lambda = 0, we have: `z' = z - (f*f1)/(f1^2 - 0.5*f*f2)`, and `z' = z - f*(f1^2 - f*f2)/(f1^3 - 1.5*f*f1*f2 + 0.5*f^2*f3)`. In this case, f3 is the third derivative.
 
-Examples coming soon...
+# Examples
+
+Quadratic Schröder's method for f(z) = z^3 - 1
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/schroder/Schroder3.png?raw=true)
+
+As we can see, it shows structures seen in the Newton fractal.
+
+Cubic Schröder's method for f(z) = z^3 - 1
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/schroder/Schroder3_3.png?raw=true)
+
+With cubic convergence, the patterns resemble that of Halley's method.
+
+
+# Notes
+
+* 2nd order has quadratic convergence, 3rd order is cubic
+* Can diverge or divide by zero
+* Quasi Nova variant has miniature Mandelbrot sets (when z is set to c while equal to pixel instead of initializing z to a certain start value)
+* Requires extra derivative with increasing lambda and/or omega
+* Can double back or oscillate, as well as enter an infinite loop
