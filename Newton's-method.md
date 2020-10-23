@@ -39,6 +39,12 @@ A generalization of Newton's iteration is `zn+1 = zn - a * (p(zn)/p'(zn))` where
 
 More generally, Newton's fractal is a special case of a Julia set.
 
+When dealing with complex functions, Newton's method can be directly applied to find their zeroes. Each zero has a basin of attraction in the complex plane, the set of all starting values that cause the method to converge to that particular zero. These sets can be mapped as in the image shown. For many complex functions, the boundaries of the basins of attraction are fractals.
+
+In some cases there are regions in the complex plane which are not in any of these basins of attraction, meaning the iterates do not converge. For example, if one uses a real initial condition to seek a root of x2 + 1, all subsequent iterates will be real numbers and so the iterations cannot converge to either root, since both roots are non-real. In this case almost all real initial conditions lead to chaotic behavior, while some initial conditions iterate either to infinity or to repeating cycles of any finite length.
+
+Curt McMullen has shown that for any possible purely iterative algorithm similar to Newton's method, the algorithm will diverge on some open regions of the complex plane when applied to some polynomial of degree 4 or higher. However, McMullen gave a generally convergent algorithm for polynomials of degree 3.
+
 ![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newtonz8_15z4-16.png?raw=true)
 
 Newton fractal for the function p(z) = z^8 + 15z^4 - 16
@@ -54,6 +60,124 @@ This fractal is a variant of Newton's method, for the function p(z) = z^3 + (c -
 ![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton2.png?raw=true)
 
 The same fractal, zoomed in, with the minibrot more clear in detail.
+
+# Practical considerations
+
+Newton's method is an extremely powerful technique — in general the convergence is quadratic: as the method converges on the root, the difference between the root and the approximation is squared (the number of accurate digits roughly doubles) at each step. However, there are some difficulties with the method.
+
+## Difficulty in calculating derivative of a function
+
+Newton's method requires that the derivative can be calculated directly. An analytical expression for the derivative may not be easily obtainable or could be expensive to evaluate. In these situations, it may be appropriate to approximate the derivative by using the slope of a line through two nearby points on the function. Using this approximation would result in something like the secant method whose convergence is slower than that of Newton's method.
+
+## Failure of the method to converge to the root
+
+It is important to review the proof of quadratic convergence of Newton's method before implementing it. Specifically, one should review the assumptions made in the proof. For situations where the method fails to converge, it is because the assumptions made in this proof are not met.
+
+### Overshoot
+
+If the first derivative is not well behaved in the neighborhood of a particular root, the method may overshoot, and diverge from that root. An example of a function with one root, for which the derivative is not well behaved in the neighborhood of the root, is `f(x) = |x|^a, 0 < a < 0.5` for which the root will still be overshot and the sequence of x will diverge. For a = 0.5, the root will still be overshot, but the sequence will oscillate between two values. For 0.5 < a < 1, the root will still be overshot but the sequence will converge, and for a ≥ 1 the root will not be overshot at all.
+
+In some cases, Newton's method can be stabilized by using successive over-relaxation, or the speed of convergence can be increased by using the same method.
+
+### Stationary point
+
+If a stationary point of the function is encountered, the derivative is zero and the method will fail and terminate due to division by zero.
+
+### Poor initial estimate
+
+A large error in the initial estimate can contribute to non-convergence of the algorithm. To overcome this problem one can often linearize the function that is being optimized using calculus, logs, differentials, or even using evolutionary algorithms, such as the stochastic tunneling. Good initial estimates lie close to the final globally optimal parameter estimate. In nonlinear regression, the sum of squared errors (SSE) is only "close to" parabolic in the region of the final parameter estimates. Initial estimates found here will allow the Newton–Raphson method to quickly converge. It is only here that the Hessian matrix of the SSE is positive and the first derivative of the SSE is close to zero.
+
+### Mitigation of non-convergence
+
+In a robust implementation of Newton's method, it is common to place limits on the number of iterations, bound the solution to an interval known to contain the root, and combine the method with a more robust root finding method.
+
+## Slow convergence for roots of multiplicity greater than 1
+
+If the root being sought has multiplicity greater than one, the convergence rate is merely linear (errors reduced by a constant factor at each step) unless special steps are taken. When there are two or more roots that are close together then it may take many iterations before the iterates get close enough to one of them for the quadratic convergence to be apparent. However, if the multiplicity m of the root is known, the following modified algorithm preserves the quadratic convergence rate: `xn+1 = xn - m * f(xn)/f'(xn)`. This is equivalent to using successive over-relaxation. On the other hand, if the multiplicity m of the root is not known, it is possible to estimate m after carrying out one or two iterations, and then use that value to increase the rate of convergence.
+
+# Failure analysis
+
+Newton's method is only guaranteed to converge if certain conditions are satisfied. If the assumptions made in the proof of quadratic convergence are met, the method will converge. For the following subsections, failure of the method to converge indicates that the assumptions made in the proof were not met.
+
+## Bad starting points
+
+In some cases the conditions on the function that are necessary for convergence are satisfied, but the point chosen as the initial point is not in the interval where the method converges. This can happen, for example, if the function whose root is sought approaches zero asymptotically as x goes to ∞ or −∞. In such cases a different method, such as bisection, should be used to obtain a better estimate for the zero to use as an initial point.
+
+### Iteration point is stationary
+
+Consider the function: `f(x) = 1 - x^2`.
+It has a maximum at x = 0 and solutions of f(x) = 0 at x = ±1. If we start iterating from the stationary point x0 = 0 (where the derivative is zero), x1 will be undefined, since the tangent at (0,1) is parallel to the x-axis: `x1 = x0 - f(x0)/f'(x0) = 0 - (1/0)`.
+The same issue occurs if, instead of the starting point, any iteration point is stationary. Even if the derivative is small but not zero, the next iteration will be a far worse approximation.
+
+### Starting point enters a cycle/infinite loop
+
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/NewtonsMethodConvergenceFailure.svg/300px-NewtonsMethodConvergenceFailure.svg.png)
+
+The tangent lines of x^3 − 2x + 2 at 0 and 1 intersect the x-axis at 1 and 0 respectively, illustrating why Newton's method oscillates between these values for some starting points.
+
+For some functions, some starting points may enter an infinite cycle, preventing convergence. Let `f(x) = x^3 - 2x + 2` and take 0 as the starting point. The first iteration produces 1 and the second iteration returns to 0 so the sequence will alternate between the two without converging to a root. In fact, this 2-cycle is stable: there are neighborhoods around 0 and around 1 from which all points iterate asymptotically to the 2-cycle (and hence not to the root of the function). In general, the behavior of the sequence can be very complex (see Newton fractal). The real solution of this equation is −1.76929235….
+
+## Derivative issues
+
+If the function is not continuously differentiable in a neighborhood of the root then it is possible that Newton's method will always diverge and fail, unless the solution is guessed on the first try.
+
+### Derivative does not exist at root
+
+A simple example of a function where Newton's method diverges is trying to find the cube root of zero. The cube root is continuous and infinitely differentiable, except for x = 0, where its derivative is undefined: `f(x) = cbrt(x)`.
+For any iteration point xn, the next iteration point will be:
+`xn+1 = xn - f(xn)/f'(xn) = xn - (xn^(1/3)/((1/3)*xn^((1/3)-1)) = xn - 3xn = -2xn`.
+The algorithm overshoots the solution and lands on the other side of the y-axis, farther away than it initially was; applying Newton's method actually doubles the distances from the solution at each iteration.
+
+In fact, the iterations diverge to infinity for every f(x) = |x|^α, where 0 < α < 0.5. In the limiting case of α = 0.5 (square root), the iterations will alternate indefinitely between points x0 and −x0, so they do not converge in this case either.
+
+### Discontinuous derivative
+
+If the derivative is not continuous at the root, then convergence may fail to occur in any neighborhood of the root. Consider the function
+`f(x) = 0 (if x = 0), f(x) = x + x^2*sin(2/x) (if x ≠ 0)`. It's derivative is: `f'(x) = 1 (if x = 0), f'(x) = 1 + 2x * sin(2/x) - 2*cos(2/x) (if x ≠ 0)`.
+Within any neighborhood of the root, this derivative keeps changing sign as x approaches 0 from the right (or from the left) while f(x) ≥ x − x^2 > 0 for 0 < x < 1.
+So f(x)/f′(x) is unbounded near the root, and Newton's method will diverge almost everywhere in any neighborhood of it, even though:
+* the function is differentiable (and thus continuous) everywhere;
+* the derivative at the root is nonzero;
+* f is infinitely differentiable except at the root; and
+* the derivative is bounded in a neighborhood of the root (unlike f(x)/f′(x)).
+
+## Non-quadratic convergence
+
+In some cases the iterates converge but do not converge as quickly as promised. In these cases simpler methods converge just as quickly as Newton's method.
+
+### Zero derivative
+
+If the first derivative is zero at the root, then convergence will not be quadratic. Let `f(x) = x^2` then f'(x) = 2x and consequently `x - f(x)/f'(x) = x/2`.
+So convergence is not quadratic, even though the function is infinitely differentiable everywhere.
+
+Similar problems occur even when the root is only "nearly" double. For example, let `f(x) = x^2(x - 1000) + 1`.
+Then the first few iterations starting at x0 = 1 are
+
+x0 = 1
+
+x1 = 0.500250376…
+
+x2 = 0.251062828…
+
+x3 = 0.127507934…
+
+x4 = 0.067671976…
+
+x5 = 0.041224176…
+
+x6 = 0.032741218…
+
+x7 = 0.031642362…
+
+it takes six iterations to reach a point where the convergence appears to be quadratic.
+
+### No second derivative
+
+If there is no second derivative at the root, then convergence may fail to be quadratic. Let `f(x) = x + x^(4/3)`.
+Then `f'(x) = 1 + (4/3)x^(1/3)`.
+And `f''(x) = (4/9)*x^(-2/3)` except when x = 0 where it is undefined. Given xn, `xn+1 = xn - f(xn)/f'(xn) = ((1/3)*xn^(4/3))/(1 + (4/3)*xn^(1/3))`
+which has approximately 4/3 times as many bits of precision as xn has. This is less than the 2 times as many which would be required for quadratic convergence. So the convergence of Newton's method (in this case) is not quadratic, even though: the function is continuously differentiable everywhere; the derivative is not zero at the root; and f is infinitely differentiable except at the desired root.
+
 
 Sources: Wikipedia
 
