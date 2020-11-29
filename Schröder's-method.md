@@ -31,3 +31,4 @@ With cubic convergence, the patterns resemble that of Halley's method.
 * Quasi Nova variant has miniature Mandelbrot sets (when z is set to c while equal to pixel instead of initializing z to a certain start value)
 * Requires extra derivative with increasing lambda and/or omega
 * Can double back or oscillate, as well as enter an infinite loop
+* Handles root multiplicity really well, sometimes solving the function in one iteration
