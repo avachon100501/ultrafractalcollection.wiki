@@ -69,6 +69,8 @@ Newton's method is an extremely powerful technique — in general the convergenc
 
 Newton's method requires that the derivative can be calculated directly. An analytical expression for the derivative may not be easily obtainable or could be expensive to evaluate. In these situations, it may be appropriate to approximate the derivative by using the slope of a line through two nearby points on the function. Using this approximation would result in something like the secant method whose convergence is slower than that of Newton's method.
 
+Alternatively, one could also use Steffensen's method, achieving quadratic convergence without the need for a derivative.
+
 ## Failure of the method to converge to the root
 
 It is important to review the proof of quadratic convergence of Newton's method before implementing it. Specifically, one should review the assumptions made in the proof. For situations where the method fails to converge, it is because the assumptions made in this proof are not met.
