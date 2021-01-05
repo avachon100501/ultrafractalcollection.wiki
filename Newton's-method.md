@@ -21,45 +21,9 @@ The idea is to start with an initial guess which is reasonably close to the true
 
 More formally, suppose f: (a, b) → ℝ is a differentiable function defined on the interval (a, b) with values in the real numbers ℝ, and we have some current approximation xn. Then we can derive the formula for a better approximation, xn + 1 by referring to the diagram on the right. The equation of the tangent line to the curve y = f(x) at x = xn is `y = f'(xn)(x - xn) + f(xn)` where f' denotes the derivative. The x-intercept of this line (the value of x which makes y = 0) is taken as the next approximation, xn+1, to the root, so that the equation of the tangent line is satisfied when `(x, y) = (xn+1, 0): 0 = f'(xn)(xn+1 - xn) + f(xn)`. Solving for xn+1 gives `xn+1 = xn - f(xn)/f'(xn)`.
 
-We start the process with some arbitrary initial value x0. (The closer to the zero, the better. But, in the absence of any intuition about where the zero might lie, a "guess and check" method might narrow the possibilities to a reasonably small interval by appealing to the intermediate value theorem.) The method will usually converge, provided this initial guess is close enough to the unknown zero, and that f′(x0) ≠ 0. Furthermore, for a zero of multiplicity 1, the convergence is at least quadratic (see rate of convergence) in a neighbourhood of the zero, which intuitively means that the number of correct digits roughly doubles in every step. More details can be found in the analysis section below.
+We start the process with some arbitrary initial value x0. (The closer to the zero, the better. But, in the absence of any intuition about where the zero might lie, a "guess and check" method might narrow the possibilities to a reasonably small interval by appealing to the intermediate value theorem.) The method will usually converge, provided this initial guess is close enough to the unknown zero, and that f′(x0) ≠ 0. Furthermore, for a zero of multiplicity 1, the convergence is at least quadratic (see rate of convergence) in a neighborhood of the zero, which intuitively means that the number of correct digits roughly doubles in every step. More details can be found in the analysis section below.
 
 Householder's methods are similar but have higher order for even faster convergence. However, the extra computations required for each step can slow down the overall performance relative to Newton's method, particularly if f or its derivatives are computationally expensive to evaluate. For a fractal, this means that the higher order it is, there are going to be less interesting patterns.
-
-# How fractals are generated
-
-To represent fractals, we have to rely on the complex plane. Hence, x is not the only number we will need - x is only the real number, but what about the imaginary number? It shall be denoted as y. An imaginary number is a complex number that can be written as a real number multiplied by the imaginary unit i, which is equal to the square root of -1. The most commonly used complex number is `z = x + yi`. When applying that to Newton's method, it yields: `zn+1 = zn - p(zn)/p'(zn)`. When plotting points to the function, it forms an image, a boundary set in the complex plane. It forms what is called a Julia set. When there are no attractive cycles (of order greater than 1), it divides the complex plane into regions  `G_k`, each of which is associated with a root `zeta_k` of the polynomial, `k = 1,...,deg(p)`. In this way the Newton fractal is similar to the Mandelbrot set, and like other fractals it exhibits an intricate appearance arising from a simple description. It is relevant to numerical analysis because it shows that (outside the region of quadratic convergence) the Newton method can be very sensitive to its choice of start point.
-
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newton3.png?raw=true)
-
-Newton fractal for three third-degree roots (p(z) = z^3 - 1).
-
-# Generalization of Newton fractals
-
-A generalization of Newton's iteration is `zn+1 = zn - a * (p(zn)/p'(zn))` where a is any complex number. The special choice `a = 1` corresponds to the Newton fractal. The fixed points of this map are stable when a lies inside the disk of radius 1 centered at 1. When a is outside this disk, the fixed points are locally unstable, however the map still exhibits a fractal structure in the sense of Julia set. If p is a polynomial of degree d, then the sequence zn is bounded provided that a is inside a disk of radius d centered at d.
-
-More generally, Newton's fractal is a special case of a Julia set.
-
-When dealing with complex functions, Newton's method can be directly applied to find their zeroes. Each zero has a basin of attraction in the complex plane, the set of all starting values that cause the method to converge to that particular zero. These sets can be mapped as in the image shown. For many complex functions, the boundaries of the basins of attraction are fractals.
-
-In some cases there are regions in the complex plane which are not in any of these basins of attraction, meaning the iterates do not converge. For example, if one uses a real initial condition to seek a root of x2 + 1, all subsequent iterates will be real numbers and so the iterations cannot converge to either root, since both roots are non-real. In this case almost all real initial conditions lead to chaotic behavior, while some initial conditions iterate either to infinity or to repeating cycles of any finite length.
-
-Curt McMullen has shown that for any possible purely iterative algorithm similar to Newton's method, the algorithm will diverge on some open regions of the complex plane when applied to some polynomial of degree 4 or higher. However, McMullen gave a generally convergent algorithm for polynomials of degree 3.
-
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newtonz8_15z4-16.png?raw=true)
-
-Newton fractal for the function p(z) = z^8 + 15z^4 - 16
-
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/NewtonAtan.png?raw=true)
-
-Newton fractal for the arctangent function (p(z) = atan(z))
-
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton1.png?raw=true)
-
-This fractal is a variant of Newton's method, for the function p(z) = z^3 + (c - 1) * z - c, yielding some miniature Mandelbrot sets (minibrots).
-
-![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton2.png?raw=true)
-
-The same fractal, zoomed in, with the minibrot more clear in detail.
 
 # Practical considerations
 
@@ -179,6 +143,156 @@ If there is no second derivative at the root, then convergence may fail to be qu
 Then `f'(x) = 1 + (4/3)x^(1/3)`.
 And `f''(x) = (4/9)*x^(-2/3)` except when x = 0 where it is undefined. Given xn, `xn+1 = xn - f(xn)/f'(xn) = ((1/3)*xn^(4/3))/(1 + (4/3)*xn^(1/3))`
 which has approximately 4/3 times as many bits of precision as xn has. This is less than the 2 times as many which would be required for quadratic convergence. So the convergence of Newton's method (in this case) is not quadratic, even though: the function is continuously differentiable everywhere; the derivative is not zero at the root; and f is infinitely differentiable except at the desired root.
+
+# Failure analysis
+Newton's method is only guaranteed to converge if certain conditions are satisfied. If the assumptions made in the proof of quadratic convergence are met, the method will converge. For the following subsections, failure of the method to converge indicates that the assumptions made in the proof were not met.
+
+## Bad starting points
+Newton's method is only guaranteed to converge if certain conditions are satisfied. If the assumptions made in the proof of quadratic convergence are met, the method will converge. For the following subsections, failure of the method to converge indicates that the assumptions made in the proof were not met.
+
+### Iteration point is stationary
+Conside the function `f(x) = 1 - x^2`. It has a maximum at x = 0 and solutions of f(x) = 0 at x = ±1. If we start iterating from the stationary point x0 = 0 (where the derivative is zero), x1 will be undefined, since the tangent at (0,1) is parallel to the x-axis: 
+
+`x1 = x0 - (f(x0)/f'(x0)) = 0 - 1/0`.
+
+The same issue occurs if, instead of the starting point, any iteration point is stationary. Even if the derivative is small but not zero, the next iteration will be a far worse approximation.
+
+### Starting point enters a cycle
+The tangent lines of x^3 - 2x + 2 at 0 and 1 intersect the x-axis at 1 and 0 respectively, illustrating why Newton's method oscillates between these values for some starting points.
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/NewtonsMethodConvergenceFailure.svg/450px-NewtonsMethodConvergenceFailure.svg.png)
+
+For some functions, some starting points may enter an infinite cycle, preventing convergence. Let
+
+`f(x) = x^3 - 2x + 2`
+
+and take 0 as the starting point. The first iteration produces 1 and the second iteration returns to 0 so the sequence will alternate between the two without converging to a root. In fact, this 2-cycle is stable: there are neighborhoods around 0 and around 1 from which all points iterate asymptotically to the 2-cycle (and hence not to the root of the function). In general, the behavior of the sequence can be very complex. The real solution of this equation is −1.76929235...
+
+## Derivative issues
+If the function is not continuously differentiable in a neighborhood of the root then it is possible that Newton's method will always diverge and fail, unless the solution is guessed on the first try.
+
+### Derivative does not exist at root
+
+A simple example of a function where Newton's method diverges is trying to find the cube root of zero. The cube root is continuous and infinitely differentiable, except for x = 0, where its derivative is undefined:
+
+`f(x) = x^(1/3)`
+
+For any iteration point xn, the next iteration point will be:
+
+`x_n+1 = x_n - f(x_n)/f'(x_n) = x_n - (x_n^(1/3)/((1/3) x_n^((1/3)-1)) = x_n - 3x_n = -2x_n`.
+
+The algorithm overshoots the solution and lands on the other side of the y-axis, farther away than it initially was; applying Newton's method actually doubles the distances from the solution at each iteration.
+
+In fact, the iterations diverge to infinity for every f(x) = |x|^α, where 0 < α < 1/2. In the limiting case of α = 1/2 (square root), the iterations will alternate indefinitely between points x0 and −x0, so they do not converge in this case either.
+
+### Discontinuous derivative
+
+If the derivative is not continuous at the root, then convergence may fail to occur in any neighborhood of the root. Consider the function
+
+`f(x) = 0 (if x = 0), f(x) = x + x^2 sin(2/x) (if x ≠ 0)`.
+
+Its derivative is:
+
+`f'(x) = 1 (if x = 0), f'(x) = 1 + 2x sin(2/x) - 2 cos(2/x) (if x ≠ 0).`
+
+Within any neighborhood of the root, this derivative keeps changing sign as x approaches 0 from the right (or from the left) while f (x) ≥ x − x2 > 0 for 0 < x < 1.
+
+So f(x)/f′(x) is unbounded near the root, and Newton's method will diverge almost everywhere in any neighborhood of it, even though:
+* the function is differentiable (and thus continuous) everywhere;
+* the derivative at the root is nonzero;
+* f is infinitely differentiable except at the root;
+* and the derivative is bounded in a neighborhood of the root (unlike f(x)/f′(x)).
+
+## Non-quadratic convergence
+In some cases the iterates converge but do not converge as quickly as promised. In these cases simpler methods converge just as quickly as Newton's method.
+
+### Zero derivative
+
+If the first derivative is zero at the root, then convergence will not be quadratic. Let `f(x) = x^2` then f'(x) = 2x and consequently
+
+`x - f(x)/f'(x) = x/2`.
+
+So convergence is not quadratic, even though the function is infinitely differentiable everywhere.
+
+Similar problems occur even when the root is only "nearly" double. For example, let
+
+`f(x) = x^2 (x - 1000) + 1`.
+
+Then the first few iterations starting at x0 = 1 are
+
+x0 = 1
+
+x1 = 0.500250376...
+
+x2 = 0.251062828...
+
+x3 = 0.127507934...
+
+x4 = 0.067671976...
+
+x5 = 0.041224176...
+
+x6 = 0.032741218...
+
+x7 = 0.031642362...
+
+it takes six iterations to reach a point where the convergence appears to be quadratic.
+
+### No second derivative
+
+If there is no second derivative at the root, then convergence may fail to be quadratic. Let
+
+`f(x) = x + x^(4/3)`.
+
+Then
+
+`f'(x) = 1 + (4/3)x^(1/3)`.
+
+And
+
+`f''(x) = (4/9)x^(-2/3)`
+
+except when x = 0 where it is undefined. Given xn,
+
+`x_n+1 = x_n - f(x_n)/f'(x_n) = ((1/3)x_n^(4/3))/(1 + (4/3)x_n^(1/3)`
+
+which has approximately 4/3 times as many bits of precision as xn has. This is less than the 2 times as many which would be required for quadratic convergence. So the convergence of Newton's method (in this case) is not quadratic, even though: the function is continuously differentiable everywhere; the derivative is not zero at the root; and f is infinitely differentiable except at the desired root.
+
+# How fractals are generated
+
+To represent fractals, we have to rely on the complex plane. Hence, x is not the only number we will need - x is only the real number, but what about the imaginary number? It shall be denoted as y. An imaginary number is a complex number that can be written as a real number multiplied by the imaginary unit i, which is equal to the square root of -1. The most commonly used complex number is `z = x + yi`. When applying that to Newton's method, it yields: `zn+1 = zn - p(zn)/p'(zn)`. When plotting points to the function, it forms an image, a boundary set in the complex plane. It forms what is called a Julia set. When there are no attractive cycles (of order greater than 1), it divides the complex plane into regions  `G_k`, each of which is associated with a root `zeta_k` of the polynomial, `k = 1,...,deg(p)`. In this way the Newton fractal is similar to the Mandelbrot set, and like other fractals it exhibits an intricate appearance arising from a simple description. It is relevant to numerical analysis because it shows that (outside the region of quadratic convergence) the Newton method can be very sensitive to its choice of start point.
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newton3.png?raw=true)
+
+Newton fractal for three third-degree roots (p(z) = z^3 - 1).
+
+# Generalization of Newton fractals
+
+A generalization of Newton's iteration is `zn+1 = zn - a * (p(zn)/p'(zn))` where a is any complex number. The special choice `a = 1` corresponds to the Newton fractal. The fixed points of this map are stable when a lies inside the disk of radius 1 centered at 1. When a is outside this disk, the fixed points are locally unstable, however the map still exhibits a fractal structure in the sense of Julia set. If p is a polynomial of degree d, then the sequence zn is bounded provided that a is inside a disk of radius d centered at d.
+
+More generally, Newton's fractal is a special case of a Julia set.
+
+When dealing with complex functions, Newton's method can be directly applied to find their zeroes. Each zero has a basin of attraction in the complex plane, the set of all starting values that cause the method to converge to that particular zero. These sets can be mapped as in the image shown. For many complex functions, the boundaries of the basins of attraction are fractals.
+
+In some cases there are regions in the complex plane which are not in any of these basins of attraction, meaning the iterates do not converge. For example, if one uses a real initial condition to seek a root of x2 + 1, all subsequent iterates will be real numbers and so the iterations cannot converge to either root, since both roots are non-real. In this case almost all real initial conditions lead to chaotic behavior, while some initial conditions iterate either to infinity or to repeating cycles of any finite length.
+
+Curt McMullen has shown that for any possible purely iterative algorithm similar to Newton's method, the algorithm will diverge on some open regions of the complex plane when applied to some polynomial of degree 4 or higher. However, McMullen gave a generally convergent algorithm for polynomials of degree 3.
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/Newtonz8_15z4-16.png?raw=true)
+
+Newton fractal for the function p(z) = z^8 + 15z^4 - 16
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/NewtonAtan.png?raw=true)
+
+Newton fractal for the arctangent function (p(z) = atan(z))
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton1.png?raw=true)
+
+This fractal is a variant of Newton's method, for the function p(z) = z^3 + (c - 1) * z - c, yielding some miniature Mandelbrot sets (minibrots).
+
+![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/newton/MandelbrotNewton2.png?raw=true)
+
+The same fractal, zoomed in, with the minibrot more clear in detail.
+
 
 
 Sources: Wikipedia
