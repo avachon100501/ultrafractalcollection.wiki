@@ -110,7 +110,7 @@ In this example, Newton's method diverges, while Halley's method converges. And 
 Halley fractal for f(z) = z^3 - 1.
 ![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Halley3.png?raw=true)
 
-With Halley's method, we have far less extremum points, causing the function to diverge, and it also converges much more quickly than Newton's method.
+With Halley's method, we have far less extremum points that would cause the function to diverge, and it also converges much more quickly than Newton's method.
 
 Halley fractal for f(z) = z^2 - z - 1
 ![](https://github.com/avachon100501/ultrafractalcollection/blob/main/photos/halley/Halleyz2-z-1.png?raw=true)
